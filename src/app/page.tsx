@@ -144,7 +144,7 @@ export default function SaaSHomePage() {
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} PressFlow Laundry Management SaaS • Built for Local Businesses
+        © 2026 PressFlow Laundry Management SaaS • Built for Local Businesses
       </footer>
     </div>
   );
