@@ -1,9 +1,10 @@
 "use client";
-export const instant = false;
-import React, { useEffect, useState } from "react";
+
+import React, { useEffect, useState, Suspense  } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { RateItem } from "@/types/laundry";
+
 
 
 interface ShopPublic {
@@ -16,7 +17,7 @@ interface ShopPublic {
   rate_card: RateItem[];
 }
 
-export default function CustomerBookingPage() {
+function CustomerBookingContent() {
   const params = useParams();
   const shopSlug = typeof params?.shopSlug === "string" ? params.shopSlug : "";
 
@@ -37,7 +38,10 @@ export default function CustomerBookingPage() {
     order_code: string;
     service_name: string;
     est_total: number;
+
+    
   } | null>(null);
+  
 
   useEffect(() => {
     async function loadShop() {
@@ -326,3 +330,11 @@ export default function CustomerBookingPage() {
     </div>
   );
 }
+export default function CustomerBookingPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center">Loading shop...</div>}>
+      <CustomerBookingContent />
+    </Suspense>
+  );
+}
+
