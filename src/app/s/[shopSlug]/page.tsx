@@ -1,9 +1,10 @@
 "use client";
-
+export const instant = false;
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { RateItem } from "@/types/laundry";
+
 
 interface ShopPublic {
   id: string;
